@@ -3,90 +3,97 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, GitBranch } from "lucide-react";
+import { Menu } from "lucide-react";
 
 const links = [
-  { href: "#about", label: "概要", en: "About" },
-  { href: "#activities", label: "活動内容", en: "Activities" },
-  { href: "#membership", label: "会員制度", en: "Membership" },
-  { href: "#governance", label: "ガバナンス", en: "Governance" },
-  { href: "#faq", label: "よくある質問", en: "FAQ" },
+  { href: "#about", label: "About" },
+  { href: "#chapters", label: "Chapters" },
+  { href: "#membership", label: "Membership" },
+  { href: "#governance", label: "Governance" },
+  { href: "#activities", label: "Activities" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[rgba(255,255,255,0.08)] bg-[#09090B]/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-[rgba(255,255,255,0.08)] bg-[#111114]">
-              <span className="text-[10px] font-bold tracking-tighter text-[#FAFAFA]">J</span>
-            </div>
+    <>
+      <a className="skip-link" href="#top">
+        Skip to content
+      </a>
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[rgba(255,255,255,0.06)] bg-[#0a0a0b]/80 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl w-full px-8 sm:px-8 lg:px-8 h-[72px] flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3 group">
+            <img
+              src="/logo.jpg"
+              alt="GSEF logo"
+              className="w-9 h-9 rounded-md block"
+            />
             <div className="text-left">
-              <span className="text-xl font-bold text-[#FAFAFA] tracking-tight">JSEF</span>
-              <span className="text-[10px] text-[#A1A1AA] uppercase tracking-wider font-medium">
-                Japan Student Engineers Federation
+              <span className="text-[22px] font-bold text-[#f4f4f2] tracking-tight font-display">
+                GSEF
+              </span>
+              <span className="text-[11px] text-[#7a7a74] uppercase tracking-wider font-body">
+                Global Headquarters
               </span>
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-8 text-nav">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-[#A1A1AA] hover:text-[#10B981] transition-colors group"
+                className="text-[#a9a9a2] hover:text-[#10b981] transition-colors"
               >
-                <span>{link.label}</span>
-                <span className="text-[#71717A]/80">{link.en}</span>
+                {link.label}
               </Link>
             ))}
             <Link
-              href="https://github.com/gsef-org/.github/issues"
+              href="https://github.com/gsef-org/.github/issues/"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-3"
+              className="flex items-center gap-2"
             >
-              <Button variant="emerald" size="sm" className="flex items-center gap-1.5 whitespace-nowrap">
-                <GitBranch className="w-4 h-4" /> 入会申請
+              <Button variant="secondary" size="default" className="whitespace-nowrap">
+                Join
               </Button>
             </Link>
           </div>
 
           <div className="md:hidden flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => setOpen((o) => !o)} aria-label="メニューを開閉">
+            <Button variant="secondary" size="default" onClick={() => setOpen((o) => !o)} aria-label="Open menu">
               <Menu className="w-5 h-5" />
             </Button>
           </div>
         </div>
-      </div>
+      </nav>
 
       {open && (
-        <div className="md:hidden border-t border-[rgba(255,255,255,0.08)] bg-[#09090B] px-4 pb-6">
-          <div className="flex flex-col gap-1">
+        <div className="md:hidden border-t border-[rgba(255,255,255,0.06)] bg-[#0a0a0b] px-8 pb-8">
+          <div className="flex flex-col gap-4">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-[#A1A1AA] hover:bg-[#111114] hover:text-[#10B981] transition-colors"
+                className="px-4 py-3 rounded-xl text-sm font-medium text-[#a9a9a2] hover:bg-[#121214] hover:text-[#10b981] transition-colors block"
               >
-                {link.label} <span className="ml-auto text-[#71717A]/70">{link.en}</span>
+                {link.label}
               </Link>
             ))}
             <Link
-              href="https://github.com/gsef-org/.github/issues"
+              href="https://github.com/gsef-org/.github/issues/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-[#FAFAFA] hover:bg-[#111114] transition-colors"
+              className="mt-4 flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-[#f4f4f2] hover:bg-[#121214] transition-colors block"
             >
-              <GitBranch className="w-4 h-4" /> 入会申請（GitHub）
+              Join
             </Link>
           </div>
         </div>
       )}
-    </nav>
+    </>
   );
 }

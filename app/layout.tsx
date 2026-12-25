@@ -2,22 +2,40 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "JSEF | 日本学生エンジニア連盟",
+  title: "GSEF | Global Student Engineers Federation",
   description:
-    "日本学生エンジニア連盟（JSEF）は、世界学生エンジニア連盟（GSEF）の日本地域連盟です。年齢や肩書きを越え、日本の学生エンジニアが世界とつながる場所。OSS開発・ハッカソン・技術交流を推進します。",
+    "Global Student Engineers Federation (GSEF) is the world headquarters of the student engineers federation. Its first official regional chapter is JSEF (Japan Student Engineers Federation / https://jsef.ryopc.org). Connecting student engineers worldwide through OSS development, hackathons, and technical exchange.",
+  icons: { icon: [{ url: "/logo.jpg" }] },
   openGraph: {
-    title: "JSEF | 日本学生エンジニア連盟",
+    title: "GSEF | Global Student Engineers Federation",
     description:
-      "GSEF 日本地域連盟。学生主体の技術連盟。OSS開発・ハッカソン・技術交流を推進。",
+      "GSEF Global Headquarters. Student-led engineering federation. OSS development, hackathons, and technical exchange worldwide.",
     type: "website",
-    locale: "ja_JP",
-    siteName: "JSEF",
+    locale: "en_US",
+    siteName: "GSEF",
+    images: [{ url: "/logo.jpg" }],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;1,400&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

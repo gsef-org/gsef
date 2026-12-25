@@ -2,82 +2,76 @@
 
 const rules = [
   {
-    number: "01",
-    title: "学生過半数の理事会",
-    en: "Student-majority Board",
-    body:
-      "理事の過半数は本会員から立候補・選出された学生が占め、学生主体の運営を法的に保証します。",
+    key: "board",
+    label: "Student-majority board",
+    value: "active",
+    detail:
+      "More than half of directors are students elected from Regular Members; student-led operation guaranteed.",
   },
   {
-    number: "02",
-    title: "総会二段階議決",
-    en: "Two-stage General Assembly",
-    body:
-      "会則変更や除名などの重要事項は、理事会可決後に総会での議決を必須とするチェック＆バランスです。",
+    key: "ratification",
+    label: "Two-step GA ratification",
+    value: "required",
+    detail:
+      "Bylaw changes and expulsion pass the board, then the General Assembly: checks and balances.",
   },
   {
-    number: "03",
-    title: "1週間自動凍結の緊急規約",
-    en: "1-week Auto-expiry Emergency Rule",
-    body:
-      "セキュリティ等の緊急時は理事会決議で暫定規約を施行可能（7日後に自動失効）。恒久的な権力集中を防ぎます。",
+    key: "emergency",
+    label: "Emergency temporary rules",
+    value: "7-day auto-freeze",
+    detail:
+      "Provisional rules enacted by board resolution lapse automatically after 7 days.",
   },
   {
-    number: "04",
-    title: "巡回委員制度",
-    en: "Patrol Committee",
-    body:
-      "コミュニティの安全と秩序を守る現場モデレーター。問題の早期発見と対応を担います。",
+    key: "patrol",
+    label: "Patrol committee",
+    value: "deployed",
+    detail:
+      "Field moderators protect community safety; early detection and response to issues.",
   },
   {
-    number: "05",
-    title: "段階的懲戒とリコール権",
-    en: "Progressive Discipline & Recall",
-    body:
-      "軽微な違反の強制降格・除名（最低1か月の制限期間）、および総会全員一致による理事会総解任権。",
+    key: "discipline",
+    label: "Graduated discipline",
+    value: "1-month min.",
+    detail:
+      "Stepped actions for violations, with a minimum one-month restriction period.",
+  },
+  {
+    key: "recall",
+    label: "GA recall right",
+    value: "unanimous",
+    detail:
+      "The General Assembly may recall the entire board by unanimous vote.",
   },
 ];
 
 export default function Governance() {
   return (
-    <section id="governance" className="pt-24 pb-32">
-      <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#FAFAFA] mb-3 tracking-tight">
-            ガバナンス<span className="text-[#10B981]"> / Governance</span>
-          </h2>
-          <p className="text-xl text-[#10B981]/90 font-medium tracking-tight uppercase">
-            Transparent & Democratic
-          </p>
-          <p className="mt-4 text-[#A1A1AA] max-w-2xl mx-auto leading-relaxed">
-            JSEF / GSEF 共通の先進的なガバナンスルール。学生主体・透明性・チェック＆バランスを重視しています。
+    <section id="governance" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="text-display-md font-display">Governance</h2>
+          <p className="lead text-[#a9a9a2]">
+            GSEF&rsquo;s governance runs as protocol: transparent, student-led, and checked at every step.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
-          {rules.map((rule) => (
-            <article
-              key={rule.number}
-              className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#111114] p-6 hover:border-[rgba(16,185,129,0.3)] transition-colors"
-            >
-              <div className="flex items-start gap-3 mb-5">
-                <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981] font-mono text-sm font-bold">
-                  {rule.number}
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#FAFAFA] mb-1 tracking-tight">
-                    {rule.title}
-                  </h3>
-                  <span className="text-xs text-[#10B981]/80 uppercase tracking-wider font-medium block">
-                    {rule.en}
-                  </span>
-                </div>
-              </div>
-              <p className="text-[#A1A1AA] text-sm leading-relaxed">
-                {rule.body}
+        <div className="protocol-block">
+          <div className="protocol-header">
+            <span className="w-4 h-4 text-[#10b981]">●</span>
+            <span className="text-xs font-body text-[#f4f4f2] font-semibold uppercase tracking-wider">
+              governance.status
+            </span>
+          </div>
+          <div className="protocol-body">
+            {rules.map((rule) => (
+              <p key={rule.key} className="protocol-line">
+                <span className="protocol-key">{rule.label}</span>
+                <span className="protocol-val protocol-accent">{rule.value}</span>
+                <span className="protocol-val"> {rule.detail}</span>
               </p>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
