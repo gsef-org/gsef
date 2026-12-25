@@ -3,9 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { Menu, User, Shield } from "lucide-react";
+import { getSession, isAuthenticated } from "@/lib/auth";
+import type { LucideIcon } from "lucide-react";
 
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+  icon?: LucideIcon;
+}
+
+const links: NavLink[] = [
   { href: "#about", label: "About" },
   { href: "#chapters", label: "Chapters" },
   { href: "#membership", label: "Membership" },
@@ -16,6 +24,23 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = React.useState(false);
+  const [session] = React.useState<ReturnType<typeof getSession> | null>(() =>
+    getSession()
+  );
+
+  const authed = isAuthenticated(session);
+  const isAdmin = authed && session.role === "admin";
+  const isMember = authed && session.role === "member";
+
+  const navLinks = [
+    ...links,
+    ...(isMember || isAdmin
+      ? [{ href: "/member", label: "My Card", icon: User }]
+      : []),
+    ...(isAdmin
+      ? [{ href: "/admin", label: "Admin", icon: Shield }]
+      : []),
+  ];
 
   return (
     <>
@@ -40,16 +65,20 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-nav">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[#a9a9a2] hover:text-[#10b981] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden md:flex items-center gap-3 text-nav">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center gap-2 text-[#a9a9a2] hover:text-[#10b981] transition-colors"
+                >
+                  {Icon && <Icon className="w-4 h-4" />}
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
               href="https://github.com/gsef-org/.github/issues/"
               target="_blank"
@@ -73,13 +102,14 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden border-t border-[rgba(255,255,255,0.06)] bg-[#0a0a0b] px-8 pb-8">
           <div className="flex flex-col gap-4">
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-xl text-sm font-medium text-[#a9a9a2] hover:bg-[#121214] hover:text-[#10b981] transition-colors block"
+                className="px-4 py-3 rounded-xl text-sm font-medium text-[#a9a9a2] hover:bg-[#121214] hover:text-[#10b981] transition-colors block flex items-center gap-2"
               >
+                {link.icon && <link.icon className="w-4 h-4" />}
                 {link.label}
               </Link>
             ))}
