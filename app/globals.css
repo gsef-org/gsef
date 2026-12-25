@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #09090B;
-  --color-bg-surface: #111114;
-  --color-bg-surface-hover: #18181B;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-bg-base: #0a0a0b;
+  --color-bg-surface: #121214;
+  --color-bg-surface-hover: #1a1a1d;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(255, 255, 255, 0.10);
 
-  --color-text-primary: #FAFAFA;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
+  --color-text-primary: #f4f4f2;
+  --color-text-secondary: #a9a9a2;
+  --color-text-muted: #7a7a74;
 
-  --color-accent-emerald: #10B981;
+  --color-accent-emerald: #10b981;
   --color-accent-emerald-hover: #059669;
-  --color-accent-sky: #38BDF8;
-  --color-accent-sky-hover: #0EA5E9;
 
-  --font-sans: "Inter", "Noto Sans JP", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic ProN", "メイリオ", Meiryo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "ui-monospace", "SF Mono", "Consolas", "Liberation Mono", monospace;
+  --font-display: "Archivo", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Menlo", "Monaco", "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", monospace;
 }
 
 html {
@@ -27,24 +26,13 @@ html {
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-feature-settings: "palt" 1;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle dot grid background pattern for developer-community depth */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
-}
-
-/* Ensure light mode never overrides dark */
+/* Light mode never overrides dark */
 @media (prefers-color-scheme: light) {
   html {
     color-scheme: dark;
@@ -53,4 +41,240 @@ body::before {
     background-color: var(--bg-base);
     color: var(--text-primary);
   }
+}
+
+/* Section air tokens */
+.section {
+  padding-top: 144px;
+  padding-bottom: 144px;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.section--thin {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+.wrap {
+  width: min(100% - 160px, 1240px);
+  margin: 0 auto;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding-top: 112px;
+    padding-bottom: 112px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .section--thin {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .wrap {
+    width: min(100% - 96px, 1240px);
+  }
+}
+
+@media (max-width: 639px) {
+  .section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .section--thin {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .wrap {
+    width: min(100% - 48px, 1240px);
+  }
+}
+
+/* Typography scale */
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.text-display-sm {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.text-lead {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-body {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-nav {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.text-btn {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text-mono-sm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.text-mono-lg {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Terminal / protocol block */
+.protocol-block {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  border-radius: 12px;
+}
+
+.protocol-header {
+  border-bottom: 1px solid var(--border);
+  background: #17171a;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.protocol-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2);
+}
+
+.protocol-body {
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.protocol-line {
+  margin: 0;
+}
+
+.protocol-key {
+  color: var(--text-muted);
+  width: 150px;
+  display: inline-block;
+}
+
+.protocol-val {
+  color: var(--text-primary);
+}
+
+.protocol-accent {
+  color: var(--accent-emerald);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--accent-emerald);
+  color: #09090b;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 16px;
+  left: 16px;
+}
+
+/* Section heading */
+.section-head {
+  margin-bottom: 56px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.section-head .lead {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* Measure for running text */
+.measure {
+  max-width: 64ch;
+}
+
+/* Rule (hairline) */
+.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* Link */
+.link {
+  color: var(--accent-emerald);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.link:hover {
+  border-bottom-color: var(--accent-emerald);
 }

@@ -4,39 +4,36 @@ import { useState } from "react";
 
 const faqs = [
   {
-    q: "小学生や中学生でも本会員になれますか？",
+    q: "Can elementary or junior high school students become members?",
     a:
-      "はい、満25歳に達する日の属する年度の末日（3月31日）までであれば、年齢・学年を問わず対等に活動できます。",
+      "Yes. Anyone under 25 can participate on equal terms until the end of the fiscal year in which they turn 25 (March 31), regardless of age or grade.",
   },
   {
-    q: "プログラミング初心者やデザイナーでも参加できますか？",
+    q: "Can programming beginners or designers participate?",
     a:
-      "はい、準会員として参加でき、制作や運営の貢献実績に応じて本会員へ昇格することも可能です。",
+      "Yes, as Associate Members &mdash; including non-engineering creators in design, planning, and PR. They can be promoted to Regular Member based on their contributions.",
   },
   {
-    q: "@ryopc.org のメールアドレスはどうやって取得できますか？",
+    q: "How do I get an @ryopc.org email address?",
     a:
-      "本会員になった後、理事会へ希望アカウント名を申請・承認されることで付与されます。",
+      "After becoming a Regular Member, apply to the board for your desired account name (your-handle@ryopc.org) and receive it upon approval.",
   },
   {
-    q: "会費はかかりますか？",
+    q: "Are there membership fees?",
     a:
-      "学生の本会員・準会員は原則無料で参加できます。",
+      "Student Regular and Associate Members participate free of charge in principle. Supporting Member terms are by consultation.",
   },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   return (
-    <section id="faq" className="pt-24 pb-32 border-y border-[rgba(255,255,255,0.08)]">
-      <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#FAFAFA] mb-3 tracking-tight">
-            よくある質問<span className="text-[#10B981]"> / FAQ</span>
-          </h2>
-          <p className="text-xl text-[#10B981]/90 font-medium tracking-tight uppercase">
-            Frequently Asked Questions
-          </p>
+    <section id="faq" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="text-display-md font-display">Frequently asked questions</h2>
+          <p className="lead text-[#a9a9a2]">Plain answers to the usual questions.</p>
         </div>
 
         <div className="space-y-3">
@@ -45,31 +42,31 @@ export default function FAQ() {
             return (
               <div
                 key={i}
-                className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#111114] overflow-hidden transition-colors"
+                className="border border-[rgba(255,255,255,0.06)] bg-[#121214] rounded-xl overflow-hidden"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-[#18181B] transition-colors focus:outline-none"
+                  className="flex w-full items-center justify-between px-6 py-5 text-left hover:bg-[#1a1a1d] transition-colors focus:outline-none"
                 >
                   <div className="flex items-center gap-3 flex-1">
-                    <span className="text-sm font-semibold text-[#FAFAFA]">{`Q${i + 1}`}</span>
-                    <span className="text-[#A1A1AA] text-sm leading-relaxed">{faq.q}</span>
+                    <span className="text-sm font-body text-[#f4f4f2] font-semibold">{`Q${i + 1}`}</span>
+                    <span className="text-[#a9a9a2] text-sm leading-relaxed">{faq.q}</span>
                   </div>
                   <span
-                    className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center transition-transform duration-200 border border-[rgba(255,255,255,0.08)] text-xs font-mono ${
+                    className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center transition-transform duration-200 border border-[rgba(255,255,255,0.06)] text-[10px] font-mono ${
                       isOpen
-                        ? "bg-[#10B981] text-[#09090B] border-transparent rotate-90"
-                        : "text-[#71717A]"
+                        ? "bg-[#10b981] text-[#09090b] border-transparent rotate-90"
+                        : "text-[#7a7a74]"
                     }`}
                   >
                     +
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 border-t border-[rgba(255,255,255,0.08)] bg-[#09090B]">
-                    <p className="text-[#A1A1AA] text-sm leading-relaxed">
-                      <span className="font-semibold text-[#10B981] mr-2">A.</span>
+                  <div className="px-6 pb-5 border-t border-[rgba(255,255,255,0.06)] bg-[#0a0a0b]">
+                    <p className="text-[#a9a9a2] text-sm leading-relaxed">
+                      <span className="font-semibold text-[#10b981] mr-2">A.</span>
                       {faq.a}
                     </p>
                   </div>

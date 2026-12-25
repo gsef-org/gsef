@@ -5,33 +5,25 @@ import { cn } from "@/components/ui/cn";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "emerald" | "outline" | "ghost";
-  size?: "default" | "sm" | "lg";
+  variant?: "primary" | "secondary";
+  size?: "default";
 }
 
 const Button: React.ForwardRefExoticComponent<
   ButtonProps & React.RefAttributes<HTMLButtonElement>
 > = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "emerald", size = "default", ...props }, ref) => {
+  ({ className, variant = "primary", ...props }, ref) => {
     const variants = {
-      emerald:
-        "bg-[#10B981] text-[#09090B] hover:bg-[#059669]",
-      outline:
-        "border border-[rgba(255,255,255,0.08)] text-[#FAFAFA] hover:bg-[#18181B] hover:border-[rgba(255,255,255,0.15)]",
-      ghost:
-        "bg-transparent text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#18181B]",
-    };
-    const sizes = {
-      default: "h-11 px-6 py-2",
-      sm: "h-9 px-4",
-      lg: "h-12 px-8 py-3",
+      primary:
+        "bg-[#10b981] text-[#09090b] hover:bg-[#059669]",
+      secondary:
+        "border border-[rgba(255,255,255,0.08)] text-[#f4f4f2] hover:bg-[#1a1a1d] hover:border-[rgba(255,255,255,0.14)]",
     };
     return (
       <button
         className={cn(
-          "inline-flex items-center justify-center rounded-xl font-semibold transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center rounded-xl font-semibold transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 text-btn",
           variants[variant],
-          sizes[size],
           className,
         )}
         ref={ref}
