@@ -6,7 +6,7 @@ import { Globe, ArrowRight, Terminal, Link as LinkIcon } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative z-10" style={{ minHeight: "88svh" }}>
+    <section className="relative z-10 pt-24 pb-16 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-7xl w-full px-8 sm:px-8 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <div className="lg:col-span-7">
@@ -19,7 +19,7 @@ export default function Hero() {
               The world headquarters for student engineers
             </h1>
 
-            <p className="text-lead mb-10 max-w-[64ch] text-[#a9a9a2]">
+            <p className="text-lead mb-8 max-w-[64ch] text-[#a9a9a2]">
               GSEF connects student engineers worldwide through OSS development,
               hackathons, and technical exchange. JSEF (Japan) is the first
               official regional chapter.
@@ -46,30 +46,30 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="protocol-block">
-              <div className="protocol-header">
-                <Terminal className="w-4 h-4" />
+            <div className="border border-[rgba(255,255,255,0.08)] bg-[#121214]/60 rounded-xl p-6 shadow-sm">
+              <div className="flex items-center gap-2 mb-5 pb-3 border-b border-[rgba(255,255,255,0.06)]">
+                <Terminal className="w-4 h-4 text-[#10b981]" />
                 <span className="text-xs font-body text-[#f4f4f2] font-semibold uppercase tracking-wider">
-                  gsef@global:~$
+                  gsef-hq — status
                 </span>
               </div>
-              <div className="protocol-body">
-                <p className="protocol-line">
-                  <span className="protocol-key">status</span>
-                  <span className="protocol-val protocol-accent">● active</span>
-                </p>
-                <p className="protocol-line">
-                  <span className="protocol-key">chapter.01</span>
-                  <span className="protocol-val">jsef · ryopc.org</span>
-                </p>
-                <p className="protocol-line">
-                  <span className="protocol-key">members</span>
-                  <span className="protocol-val">under 25 · fiscal year end Mar 31</span>
-                </p>
-                <p className="protocol-line">
-                  <span className="protocol-key">governance</span>
-                  <span className="protocol-val">student-majority board</span>
-                </p>
+              <div className="font-mono text-[13px] leading-[1.7] space-y-3">
+                <div className="flex gap-4">
+                  <span className="text-[#7a7a74]">status</span>
+                  <span className="text-[#10b981]">● active</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="text-[#7a7a74]">chapter.01</span>
+                  <span className="text-[#f4f4f2]">jsef · ryopc.org</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="text-[#7a7a74]">members</span>
+                  <span className="text-[#f4f4f2]">under 25 · fiscal year end Mar 31</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="text-[#7a7a74]">governance</span>
+                  <span className="text-[#f4f4f2]">student-majority board</span>
+                </div>
               </div>
             </div>
           </div>

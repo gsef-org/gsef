@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "GSEF | Global Student Engineers Federation",
   description:
     "Global Student Engineers Federation (GSEF) is the world headquarters of the student engineers federation. Its first official regional chapter is JSEF (Japan Student Engineers Federation / https://jsef.ryopc.org). Connecting student engineers worldwide through OSS development, hackathons, and technical exchange.",
-  icons: { icon: [{ url: "/logo.jpg" }] },
+  icons: { icon: [{ url: "/icon.jpg" }], apple: [{ url: "/icon.jpg" }] },
   openGraph: {
     title: "GSEF | Global Student Engineers Federation",
     description:
